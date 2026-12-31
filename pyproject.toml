@@ -11,4 +11,5 @@ dependencies = [
     "langchain-groq>=1.2.1",
     "langchain-ollama>=1.2.0",
     "langchain-tavily>=0.2.18",
+    "streamlit>=1.69.0",
 ]
