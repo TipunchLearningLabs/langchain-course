@@ -40,7 +40,7 @@ Open <http://localhost:8501>, choose a provider, enter a profile such as `data a
 
 ## Run an agent from the terminal
 
-Each script also runs on its own, with the profile set in its `PROFILE` constant:
+Each script also runs on its own, with the profile set by `DEFAULT_PROFILE` in `common.py`:
 
 ```bash
 uv run main-with-groq.py
@@ -52,13 +52,14 @@ uv run main-with-ollama.py
 | File | Role |
 |---|---|
 | `app.py` | Streamlit interface |
+| `common.py` | Prompt, search tool and run functions, shared by both agents |
 | `main-with-groq.py` | Agent using Groq (`openai/gpt-oss-120b`) |
 | `main-with-ollama.py` | Agent using Ollama (`llama3.2:3b`) |
 | `schemas.py` | Structure of the answer, shared by both agents |
 | `docs/adr/` | Architecture decision records |
 
-## Why two separate agents?
+## How the code is organized
 
-The two scripts duplicate code on purpose: this is a learning project, and keeping them apart makes it easy
-to compare how each provider changes the agent. [ADR 0001](docs/adr/0001-keep-agents-separate.md) explains
-the decision and when to revisit it.
+Each script contains only what is specific to its provider, and `common.py` holds the rest.
+[ADR 0002](docs/adr/0002-share-common-agent-code.md) explains this choice, which replaces the two
+self-contained scripts of [ADR 0001](docs/adr/0001-keep-agents-separate.md).

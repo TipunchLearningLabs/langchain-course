@@ -1,6 +1,6 @@
 # ADR 0001: Keep the Groq and Ollama agents in separate files
 
-- **Status**: Accepted
+- **Status**: Superseded by [ADR 0002](0002-share-common-agent-code.md)
 - **Date**: 2026-12-31
 
 ## Context

@@ -6,6 +6,7 @@ from types import ModuleType
 
 import streamlit as st
 
+from common import DEFAULT_PROFILE, run_search
 from schemas import JobPosting, JobSearchResponse
 
 logger = logging.getLogger(__name__)
@@ -14,7 +15,6 @@ AGENT_MODULES = {
     "Groq": "main-with-groq",
     "Ollama": "main-with-ollama",
 }
-DEFAULT_PROFILE = "ai engineer"
 
 
 def load_agent_module(provider: str) -> ModuleType:
@@ -22,14 +22,6 @@ def load_agent_module(provider: str) -> ModuleType:
     # The hyphens in the file names rule out a regular import statement.
     # Python caches the module, so the agent is only built on the first search.
     return importlib.import_module(AGENT_MODULES[provider])
-
-
-def run_search(provider: str, profile: str) -> JobSearchResponse | str:
-    """Run the search, returning plain text if the model gave no structured response."""
-    module = load_agent_module(provider)
-    prompt = module.SEARCH_PROMPT.format(profile=profile)
-    result = module.agent.invoke({"messages": [{"role": "user", "content": prompt}]})
-    return result.get("structured_response") or result["messages"][-1].text
 
 
 def show_posting(posting: JobPosting) -> None:
@@ -73,7 +65,7 @@ def main() -> None:
 
     try:
         with st.spinner(f"Searching with {provider}..."):
-            result = run_search(provider, profile)
+            result = run_search(load_agent_module(provider).agent, profile)
     # Missing API key, Ollama not running, rate limit...
     except Exception as error:
         logger.exception("The search with %s failed", provider)
